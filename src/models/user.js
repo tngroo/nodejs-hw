@@ -1,0 +1,36 @@
+import { model, Schema } from 'mongoose';
+
+const userSchema = new Schema(
+  {
+    username: {
+      type: String,
+      trim: true,
+    },
+    email: {
+      type: String,
+      unique: true,
+      trim: true,
+      required: true,
+    },
+    password: {
+      type: String,
+      min: 8,
+      required: true,
+    },
+  },
+  { timestamps: true },
+);
+
+userSchema.pre('save', function () {
+  if (!this.username) {
+    this.username = this.email;
+  }
+});
+
+userSchema.methods.toJSON = function () {
+  const object = this.toObject;
+  delete object.password;
+  return object;
+};
+
+export const User = model('User', userSchema);
