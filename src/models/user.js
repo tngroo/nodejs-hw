@@ -14,7 +14,7 @@ const userSchema = new Schema(
     },
     password: {
       type: String,
-      min: 8,
+      minlength: 8,
       required: true,
     },
   },
@@ -28,7 +28,7 @@ userSchema.pre('save', function () {
 });
 
 userSchema.methods.toJSON = function () {
-  const object = this.toObject;
+  const object = this.toObject();
   delete object.password;
   return object;
 };
